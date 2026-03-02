@@ -110,7 +110,7 @@ actor {
   };
 
   let faculties = Map.empty<Text, Faculty.Faculty>();
-  let credentials = Map.empty<Text, FacultyCredential.Credential>();
+  var credentials = Map.empty<Text, FacultyCredential.Credential>();
   let sessions = Map.empty<Text, Text>();
   let principalToUsername = Map.empty<Principal, Text>();
   let userProfiles = Map.empty<Principal, UserProfile>();
