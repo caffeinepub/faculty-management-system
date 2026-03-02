@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2-variations");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Navy/Slate base with Amber accent - institutional palette */
+    --background: 0.97 0.005 255;
+    --foreground: 0.18 0.04 255;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 255;
+    --primary: 0.28 0.09 258;
+    --primary-foreground: 0.98 0.005 255;
+    --secondary: 0.93 0.015 255;
+    --secondary-foreground: 0.28 0.09 258;
+    --muted: 0.94 0.01 255;
+    --muted-foreground: 0.5 0.04 255;
+    --accent: 0.78 0.15 65;
+    --accent-foreground: 0.15 0.05 65;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.87 0.015 255;
+    --input: 0.88 0.015 255;
+    --ring: 0.28 0.09 258;
+
+    /* Chart colors */
+    --chart-1: 0.55 0.18 255;
+    --chart-2: 0.65 0.15 65;
+    --chart-3: 0.5 0.14 160;
+    --chart-4: 0.7 0.14 30;
+    --chart-5: 0.58 0.17 290;
+
+    /* Sidebar - deep navy */
+    --sidebar: 0.22 0.075 258;
+    --sidebar-foreground: 0.95 0.01 255;
+    --sidebar-primary: 0.78 0.15 65;
+    --sidebar-primary-foreground: 0.15 0.05 65;
+    --sidebar-accent: 0.3 0.08 258;
+    --sidebar-accent-foreground: 0.98 0.005 255;
+    --sidebar-border: 0.32 0.07 258;
+    --sidebar-ring: 0.78 0.15 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all duration-150;
+    color: oklch(var(--sidebar-foreground) / 0.75);
+  }
+
+  .sidebar-nav-item:hover {
+    background: oklch(var(--sidebar-accent));
+    color: oklch(var(--sidebar-accent-foreground));
+  }
+
+  .sidebar-nav-item.active {
+    background: oklch(var(--sidebar-primary));
+    color: oklch(var(--sidebar-primary-foreground));
+    font-weight: 600;
+  }
+
+  .tab-form-section {
+    @apply bg-card rounded-lg border border-border p-6;
+  }
+
+  .form-field-group {
+    @apply space-y-1.5;
+  }
+}
